@@ -2,23 +2,22 @@
 #include <string.h>
 #include "krs.h"
 
-/* ====== DATA ====== */
 Matakuliah matakuliah[MAX];   int n_mk  = 0;
 Mahasiswa  mahasiswa[MAX];    int n_mhs = 0;
-KRS        krs[MAX * MAX];    int n_krs = 0;   /* kapasitas maksimum: tiap mahasiswa x tiap matkul */
+KRS        krs[MAX * MAX];    int n_krs = 0;  
 
-/* ====== INPUT DASAR (Bab 4.2.4: fgets + strcspn) ====== */
+//INPUT DASAR
 void baca_teks(const char *label, char *tujuan, int ukuran) {
     printf("%s", label);
     if (fgets(tujuan, ukuran, stdin) == NULL) {
         tujuan[0] = '\0';
         return;
     }
-    if (strchr(tujuan, '\n') == NULL) {      /* input kepanjangan: buang sisanya */
+    if (strchr(tujuan, '\n') == NULL) {      // input kepanjangan: buang sisanya 
         int c;
         while ((c = getchar()) != '\n' && c != EOF);
     }
-    tujuan[strcspn(tujuan, "\n")] = '\0';    /* buang newline dari fgets */
+    tujuan[strcspn(tujuan, "\n")] = '\0';    // buang newline dari fgets 
 }
 
 int baca_angka(const char *label) {
@@ -31,7 +30,7 @@ int baca_angka(const char *label) {
     }
 }
 
-/* ====== PENCARIAN ====== */
+//PENCARIAN
 int cari_mahasiswa(const char *nim) {
     for (int i = 0; i < n_mhs; i++)
         if (strcmp(mahasiswa[i].nim, nim) == 0) return i;
@@ -51,7 +50,7 @@ int sudah_ambil(const char *nim, const char *kode) {
     return 0;
 }
 
-/* ====== TAMBAH DATA (struct pass by pointer, Bab 8.1.4.2) ====== */
+//TAMBAH DATA
 int tambah_mahasiswa(const Mahasiswa *m) {
     if (n_mhs >= MAX)                 { printf("Data mahasiswa penuh.\n"); return 0; }
     if (cari_mahasiswa(m->nim) != -1) { printf("NIM sudah terdaftar!\n");  return 0; }
@@ -75,7 +74,7 @@ int tambah_krs(const KRS *k) {
     return 1;
 }
 
-/* ====== INPUT DARI USER ====== */
+//  INPUT DARI USER 
 void input_mahasiswa(void) {
     Mahasiswa m;
     baca_teks("NIM     : ", m.nim, sizeof(m.nim));
@@ -103,7 +102,7 @@ void input_krs(void) {
     }
 }
 
-/* ====== TAMPIL DATA (struct pass by value, Bab 8.1.4.1) ====== */
+// TAMPIL DATA
 void tampil_satu_mahasiswa(Mahasiswa m) {
     printf("%-15s %-25s %s\n", m.nim, m.nama, m.jurusan);
 }
@@ -150,8 +149,7 @@ void tampil_krs(const char *nim) {
     if (!ada) printf("(belum ada data KRS)\n");
 }
 
-/* ====== FILE TEKS (Bab 4.3) ====== */
-/* Tiap baris dipisah tanda '|', contoh: D41120001|Budi Santoso|Informatika */
+//FILE TEKS
 void simpan_data(void) {
     FILE *fp;
 
@@ -181,7 +179,7 @@ void muat_data(void) {
     char baris[200];
 
     fp = fopen("mahasiswa.txt", "r");
-    if (fp != NULL) {                    /* file belum ada = pertama kali dijalankan */
+    if (fp != NULL) {                    //file belum ada = pertama kali dijalankan
         while (n_mhs < MAX && fgets(baris, sizeof(baris), fp) != NULL) {
             Mahasiswa m;
             if (sscanf(baris, "%14[^|]|%49[^|]|%49[^\n]", m.nim, m.nama, m.jurusan) == 3)
