@@ -3,17 +3,17 @@
 
 #define MAX 100
 
-typedef struct matakuliah_t {
-    char kode_mk[15];
-    char nama_mk[50];
-    int  sks;
-} Matakuliah;
-
 typedef struct mahasiswa_t {
     char nim[15];
     char nama[50];
     char jurusan[50];
 } Mahasiswa;
+
+typedef struct matakuliah_t {
+    char kode_mk[15];
+    char nama_mk[50];
+    int  sks;
+} Matakuliah;
 
 typedef struct krs_t {
     char nim[15];
