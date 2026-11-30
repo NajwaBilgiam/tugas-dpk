@@ -108,7 +108,7 @@ void tampil_satu_mahasiswa(Mahasiswa m) {
 }
 
 void tampil_satu_matakuliah(Matakuliah mk) {
-    printf("%-10s %-30s %d SKS\n", mk.kode_mk, mk.nama_mk, mk.sks);
+    printf("%-15s %-30s %d SKS\n", mk.kode_mk, mk.nama_mk, mk.sks);
 }
 
 void tampil_mahasiswa(void) {
@@ -192,7 +192,7 @@ void muat_data(void) {
     if (fp != NULL) {
         while (n_mk < MAX && fgets(baris, sizeof(baris), fp) != NULL) {
             Matakuliah mk;
-            if (sscanf(baris, "%9[^|]|%49[^|]|%d", mk.kode_mk, mk.nama_mk, &mk.sks) == 3)
+            if (sscanf(baris, "%14[^|]|%49[^|]|%d", mk.kode_mk, mk.nama_mk, &mk.sks) == 3)
                 matakuliah[n_mk++] = mk;
         }
         fclose(fp);
@@ -202,7 +202,7 @@ void muat_data(void) {
     if (fp != NULL) {
         while (n_krs < MAX * MAX && fgets(baris, sizeof(baris), fp) != NULL) {
             KRS k;
-            if (sscanf(baris, "%14[^|]|%9[^\n]", k.nim, k.kode_mk) == 2)
+            if (sscanf(baris, "%14[^|]|%14[^\n]", k.nim, k.kode_mk) == 2)
                 krs[n_krs++] = k;
         }
         fclose(fp);
